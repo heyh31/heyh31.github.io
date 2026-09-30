@@ -5,6 +5,8 @@ The script preserves the input directory, mirrors its subdirectory structure in
 the output directory, corrects EXIF orientation, and preserves EXIF metadata
 (including GPS) by default. Pillow is required; HEIC/HEIF input additionally
 needs pillow-heif.
+
+python .\compress_images.py "C:\\Users\\user\\Desktop\\gallery"  --rename-sequential --strip-exif 
 """
 
 from __future__ import annotations
@@ -94,10 +96,11 @@ def parse_args() -> argparse.Namespace:
   python bin/compress_images.py D:\\Photos --dry-run
 """,
     )
-    parser.add_argument("input_dir", type=Path, help="folder containing source images")
+    parser.add_argument("input_dir", type=Path, default="C:\\Users\\user\\Desktop\\gallery", help="folder containing source images")
     parser.add_argument(
         "-o",
         "--output-dir",
+        default="C:\\Users\\user\\Desktop\\gallery_jpeg",
         type=Path,
         help="output folder (default: <input-folder>_jpeg next to the input folder)",
     )
