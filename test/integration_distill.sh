@@ -11,6 +11,10 @@ cleanup() {
 trap cleanup EXIT
 
 cat >"${tmp_override}" <<'YAML'
+al_folio:
+  features:
+    distill:
+      enabled: true
 giscus:
   repo: alshedivat/al-folio
   repo_id: R_kgDOExample

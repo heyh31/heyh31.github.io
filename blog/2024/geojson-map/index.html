@@ -87,6 +87,12 @@
   html[data-theme="dark"] {
     --global-theme-color: #91a6b7 !important;
     --global-hover-color: #b2c0ca !important;
+    --global-footer-bg-color: var(--global-bg-color);
+    --global-footer-text-color: #b2b2b5;
+    --global-footer-link-color: var(--global-text-color);
+  }
+  html[data-theme="dark"] footer.fixed-bottom {
+    border-top: 1px solid var(--global-divider-color);
   }
   :focus-visible {
     outline-color: var(--global-theme-color);
