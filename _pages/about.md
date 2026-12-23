@@ -59,29 +59,35 @@ I enjoy photography [↗]({{ '/gallery/' | relative_url }}) and listening to J-p
 
 ## Projects
 
-<div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem;">
-  <img src="{{ '/assets/img/projects/colorfm-lr-icon.png' | relative_url }}" width="52" height="52" alt="" loading="lazy">
-  <div>
-    <strong><a href="https://github.com/heyh31/ColorFM_Lightroom">ColorFM-LR</a></strong> is a Lightroom plug-in that uses ColorFM to transfer colors from a reference photo. Adjust the strength and preview the result before applying it.
-  </div>
+<div class="publications">
+  <ol class="bibliography">
+    <li>
+      <div class="row">
+        <div class="col col-sm-2 abbr" style="flex: 0 0 clamp(112px, 16.6667%, 155px); max-width: 155px;">
+          <a href="{{ '/assets/img/projects/colorfm-lr.png' | relative_url }}" data-lightbox="colorfm-lr" data-title="Original · ColorFM result · Reference">
+            <img
+              src="{{ '/assets/img/projects/colorfm-lr.png' | relative_url }}"
+              {% if site.imagemagick.enabled %}srcset="{{ '/assets/img/projects/colorfm-lr-480.webp' | relative_url }} 480w" sizes="125px"{% endif %}
+              alt="Enlarge the ColorFM-LR comparison of the original, result, and reference photos"
+              width="1600"
+              height="955"
+              class="preview rounded"
+              style="width: 100%; height: auto;"
+              loading="lazy"
+            >
+          </a>
+        </div>
+        <div class="col">
+          <div class="title">ColorFM-LR</div>
+          <div>A Lightroom plug-in that transfers colors from a reference photo with adjustable strength.</div>
+          <div class="links">
+            <a href="https://github.com/heyh31/ColorFM_Lightroom" class="btn btn-sm z-depth-0">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </li>
+  </ol>
 </div>
-
-<figure>
-  <a href="{{ '/assets/img/projects/colorfm-lr.png' | relative_url }}" data-lightbox="colorfm-lr" data-title="Original · ColorFM result · Reference">
-    <img
-      src="{{ '/assets/img/projects/colorfm-lr.png' | relative_url }}"
-      alt="ColorFM-LR gives a street photo the soft green tones of a sunlit reference image."
-      width="1600"
-      height="955"
-      style="display: block; width: 100%; height: auto; border-radius: 8px;"
-      loading="lazy"
-      decoding="async"
-    >
-  </a>
-  <figcaption style="text-align: center; margin-top: 0.5rem; font-size: 0.9rem;">
-    Original · ColorFM result · Reference
-  </figcaption>
-</figure>
 
 <!--
 The previous hand-written publication list is retained here as a reference.
