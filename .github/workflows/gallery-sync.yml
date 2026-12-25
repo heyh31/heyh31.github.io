@@ -1,0 +1,58 @@
+name: Sync R2 gallery
+
+on:
+  schedule:
+    # 03:17 in Beijing (UTC+8), away from the top of the hour.
+    - cron: "17 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: python -m pip install boto3
+      - name: List R2 photos
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          R2_PREFIX: ${{ vars.R2_PREFIX || 'gallery/' }}
+          R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL || 'https://photos.hyh31.top' }}
+          R2_IMAGE_RESIZER_BASE_URL: ${{ vars.R2_IMAGE_RESIZER_BASE_URL || 'https://hyh31.top' }}
+          R2_THUMBNAIL_OPTIONS: ${{ vars.R2_THUMBNAIL_OPTIONS || 'width=720,quality=82,format=auto' }}
+        run: python bin/sync_r2_gallery.py
+      - name: Compare with published gallery
+        id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          published=$(gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/gallery/revision.txt?ref=gh-pages")
+          current=$(sha256sum _data/gallery.yml | cut -d' ' -f1)
+          if [[ "$published" == "$current" ]]; then
+            echo "Gallery unchanged. Skipping deployment."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  publish:
+    needs: check
+    if: needs.check.outputs.changed == 'true'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit

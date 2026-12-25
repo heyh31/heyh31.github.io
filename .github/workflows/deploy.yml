@@ -62,12 +62,14 @@ on:
       - "!docs/INSTALL.md"
       - "!README.md"
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: write
 
 jobs:
   deploy:
+    concurrency: publish-site-${{ github.ref }}
     # available images: https://github.com/actions/runner-images#available-images
     runs-on: ubuntu-latest
     steps:
@@ -110,9 +112,14 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick
           pip3 install --upgrade nbconvert boto3
-          python bin/sync_r2_gallery.py --skip-if-unconfigured
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            python bin/sync_r2_gallery.py --skip-if-unconfigured
+          else
+            python bin/sync_r2_gallery.py
+          fi
           export JEKYLL_ENV=production
           bundle exec jekyll build
+          sha256sum _data/gallery.yml | cut -d' ' -f1 > _site/gallery/revision.txt
       - name: Purge unused CSS 🧹
         run: |
           npm install -g purgecss

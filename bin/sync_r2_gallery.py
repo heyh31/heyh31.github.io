@@ -219,6 +219,10 @@ def make_records(
     for item in images:
         key = str(item["Key"])
         full = object_url(public_base_url, key)
+        # A replacement under the same name should also invalidate cached images.
+        etag = str(item.get("ETag") or "").strip('"')
+        if etag:
+            full += "?v=" + quote(etag, safe="")
         records.append(
             {
                 "full": full,
